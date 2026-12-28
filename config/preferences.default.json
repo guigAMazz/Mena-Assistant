@@ -1,0 +1,6 @@
+{
+    "primeira_vez": true,
+    "voz": "paul.onnx",
+    "auto_start_comandos": true,
+    "closeby_voz": true
+}

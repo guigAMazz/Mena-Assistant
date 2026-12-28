@@ -1,0 +1,40 @@
+{
+    "cursor":
+    {
+        "suavizacao": 0.27,
+
+        "rolagem":
+        {
+            "velocidade_inicial": 45,
+            "incremento": 5,
+            "velocidade_max": 150
+        },
+
+        "area_movimento":
+        {
+            "x_min": 0.2,
+            "x_max": 0.8,
+            "y_min": 0.15,
+            "y_max": 0.85,
+            "x_desloc": 0.15,
+            "y_desloc": 0
+        }
+    },
+
+    
+
+    "dedos":
+    {
+        "dist-indicador-polegar": 0.06,
+        "dist-medio-polegar": 0.065,
+        "dist-polegar-anelar": 0.05
+    },
+
+
+
+    "voz":
+    {
+        "volume": 1.0,
+        "ritmo": 1.0
+    }
+}

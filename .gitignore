@@ -1,0 +1,12 @@
+#. python
+__pycache__/
+*.pyc
+*.pyo
+
+#. outros
+dist/
+build/
+Output/
+tests/
+*.iss
+*.spec

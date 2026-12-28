@@ -1,0 +1,6 @@
+{
+    "primeira_vez": false,
+    "voz": "edie.onnx",
+    "auto_start_comandos": false,
+    "closeby_voz": true
+}
