@@ -1,6 +1,7 @@
 {
     "primeira_vez": false,
-    "voz": "edie.onnx",
-    "auto_start_comandos": false,
+    "voz": "paul.onnx",
+    "auto_start_voz": true,
+    "auto_start_gestos": true,
     "closeby_voz": true
 }

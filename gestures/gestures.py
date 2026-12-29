@@ -22,10 +22,12 @@ def indicadorDown(mao):
 
 def indicadorUp(mao):
 
-    if mao[8].y > mao[7].y:
+    if mao[8].y < mao[7].y:
         return True
 
     return False
+
+
 
 def medioTocaPolegar(mao):
 
@@ -53,18 +55,40 @@ def medioUp(mao):
 
     return False
 
-def polegarTocaAnelar(mao):
+
+
+def anelarTocaPolegar(mao):
+
+    distancia = math.dist(
+        (mao[4].x, mao[4].y),
+        (mao[16].x, mao[16].y)
+    )
+
+    if distancia < VALUES["dedos"]["dist-anelar-polegar"]:
+        return True
+
+    return False
+
+def polegarTocaBaseAnelar(mao):
 
     distancia = math.dist(
         (mao[4].x, mao[4].y),
         (mao[14].x, mao[14].y)
     )
     
-    if distancia < VALUES["dedos"]["dist-polegar-anelar"]:
+    if distancia < VALUES["dedos"]["dist-polegar-base_anelar"]:
         return True
 
     return False
 
+
+
+def mindinhoUp(mao):
+    
+    if mao[20].y < mao[19].y:
+        return True
+    
+    return False
 
 
 

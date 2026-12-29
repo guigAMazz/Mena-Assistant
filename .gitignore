@@ -1,12 +1,16 @@
 #. python
 __pycache__/
+*/__pycache__/
 *.pyc
 *.pyo
 
-#. outros
-dist/
+#. build e installer
 build/
+dist/
 Output/
 tests/
 *.iss
 *.spec
+
+#. outros
+changes.txt

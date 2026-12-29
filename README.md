@@ -69,16 +69,14 @@ Para ter seu Mena Assistant rodando perfeitamente sem ter problemas com travamen
 
 
 ## Instalação
-Você pode instalar e utilizar o Mena clonando este repositório e abrindo o arquivo:
-`Output/Mena-Assistant-Setup.exe`
-A pasta 'Mena Assistant' vai ser instalada no diretório escolhido. Dentro dela, inicie o aplicativo Mena Assistant e pronto, v
+(em breve)
 
 
 ## Informações adicionais
-**Versão:** 1.0.0
-**Data:** 28/12/2026
+**Versão:** 1.0.1
+**Data:** 29/12/2026
 
 **Tamanho aproximado do instalador:** 500MB
 **Tamanho aproximado do executável:** 15MB
-**Tamanho aproximado da pasta principal:** 1BG
+**Tamanho aproximado da pasta principal:** 1GB
 **Desenvolvedor:** Guilherme Mazzeo

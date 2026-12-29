@@ -25,9 +25,10 @@
 
     "dedos":
     {
-        "dist-indicador-polegar": 0.06,
-        "dist-medio-polegar": 0.065,
-        "dist-polegar-anelar": 0.05
+        "dist-indicador-polegar": 0.07,
+        "dist-medio-polegar": 0.075,
+        "dist-anelar-polegar": 0.07,
+        "dist-polegar-base_anelar": 0.05
     },
 
 

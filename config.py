@@ -25,10 +25,15 @@ def carregar_preferencias():
 
 PREFERENCES = carregar_preferencias()
 
+MODOS = {
+    "digitacao": False,
+    "apresentacao": False,
+}
+
+
 
 
 #* CONFIGURAÇÕES DO MEDIAPIPE
-
 HandLandmarker = mp.tasks.vision.HandLandmarker
 
 def mediapipe_init():

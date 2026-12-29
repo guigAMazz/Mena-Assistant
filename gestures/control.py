@@ -1,12 +1,14 @@
 import pyautogui as gui
+import time
 import gestures.gestures as gests
-from config import VALUES   # * valores estão no arquivo config/values.json
+from config import VALUES, MODOS   # * valores estão no arquivo config/values.json
 
 posicao_atual = None
 aumento = 0
 
 indicador_anterior = False
 medio_anterior = False
+anelar_anterior = False
 arrastando = False
 
 
@@ -75,18 +77,31 @@ def resetar_rolagem(): global aumento; aumento = 0
 
 def cliqueEsquerdo(): gui.leftClick()
 def cliqueDireito():  gui.rightClick()
+def cliqueDuplo():    gui.doubleClick()
+
+
+
+
+def modoApresentacao(mao):
+    if gests.mindinhoUp(mao): gui.press("right")
+    if gests.indicadorUp(mao): gui.press("left")
+
+    time.sleep(0.5)
 
 
 
 def main(mao, lado):
 
-    global indicador_anterior, medio_anterior, arrastando
+    global indicador_anterior, medio_anterior, anelar_anterior, arrastando
 
     indicador = gests.indicadorTocaPolegar(mao)
     medio = gests.medioTocaPolegar(mao)
-    anelar = gests.polegarTocaAnelar(mao)
+    anelar = gests.anelarTocaPolegar(mao)
+    base_anelar = gests.polegarTocaBaseAnelar(mao)
 
-    if indicador and medio:  ## se indicador e médio tocam, arrasto
+    if MODOS["apresentacao"]: modoApresentacao(mao)
+
+    elif indicador and medio:  ## se indicador e médio tocam, arrasto
 
         if not arrastando:
             gui.mouseDown(button="left")
@@ -100,7 +115,7 @@ def main(mao, lado):
             gui.mouseUp(button="left")
             arrastando = False
 
-        if anelar:
+        if base_anelar:
             if gests.indicadorDown(mao): rolarDown()
             elif gests.medioDown(mao):   rolarUp()
             else:                        resetar_rolagem()
@@ -114,8 +129,12 @@ def main(mao, lado):
         elif medio and not indicador and not medio_anterior:
             cliqueDireito()
 
+        if anelar and not anelar_anterior:
+            cliqueDuplo()
+
     indicador_anterior = indicador
     medio_anterior = medio
+    anelar_anterior = anelar
 
 
 

@@ -1,8 +1,7 @@
-import sys
 import cv2
 import mediapipe as mp
 import sounddevice as sd
-import threading, queue, json, time
+import threading, queue, json, time, sys
 
 import config
 import gestures.control as ctrl
@@ -12,6 +11,7 @@ from interface.inicio import InitialInterface
 
 from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import QApplication
+from datetime import datetime
 
 
 #* ==========================
@@ -26,9 +26,8 @@ encerrar = threading.Event()
 voz_ativo = threading.Event()
 gestos_ativo = threading.Event()
 
-if config.PREFERENCES["auto_start_comandos"]:
-    voz_ativo.set()
-    gestos_ativo.set()
+if config.PREFERENCES["auto_start_voz"]: voz_ativo.set()
+if config.PREFERENCES["auto_start_gestos"]: gestos_ativo.set()
 
 
 #* ==========================
@@ -127,9 +126,7 @@ class Thread(QThread):
                         camera.release()
                         camera = None
                         gestos_ativo.clear()
-                        self.estado.emit(
-                            "Seu computador não possui Webcam. Não é possível usar os gestos."
-                        )
+                        self.estado.emit("Seu computador não possui Webcam. Não é possível usar os gestos.")
                         continue
 
                     try:
@@ -195,8 +192,8 @@ class Thread(QThread):
                             2
                         )
 
-                # Envia o quadro para a interface sem bloquear a thread da câmera.
-                self.quadro_camera.emit(imagem_rgb.copy())
+                    # Envia o quadro para a interface sem bloquear a thread da câmera.
+                    self.quadro_camera.emit(imagem_rgb.copy())
 
         except Exception as erro:
 
@@ -226,6 +223,20 @@ def show_inicio():
 
     sys.exit(app.exec())
 
+def boas_vindas():
+    hora = datetime.now().time()
+    noite = datetime.strptime("18:00:00", "%H:%M:%S").time()
+    tarde = datetime.strptime("12:00:00", "%H:%M:%S").time()
+    manha = datetime.strptime("5:00:00", "%H:%M:%S").time()
+
+    if hora >= noite:
+        vc.falar("Boa noite! Tudo pronto para começarmos, o que quer que eu faça?")
+    elif hora < noite and hora >= tarde:
+        vc.falar("Boa tarde! Hora do trabalho! O que faremos?")
+    elif hora < tarde and hora >= manha:
+        vc.falar("Bom dia! Espero que tenha dormido bem! Se precisar é só me chamar.")
+
+
 def main():
 
     if config.PREFERENCES["primeira_vez"]:
@@ -246,6 +257,9 @@ def main():
     ## inicia reconhecimento de gestos
     gestos.start()
     janela.show()
+
+    boas_vindas()
+
 
     ## encerramento organizado
     def encerrar_assistente():

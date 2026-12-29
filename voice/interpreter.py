@@ -1,36 +1,33 @@
 import unicodedata
 from voice.voice import falar
-from config import PREFERENCES
+from config import PREFERENCES, MODOS
 import voice.executer as exe
 
 comandos = { ## palavras que direcionam ao mesmo comando. não colocar acentos ou caracteres especiais
     #. APPS
     "abrir": ["abrir", "abre", "abra"],
-    "pesquisar": ["pesquisar", "pesquise", "pesquisa"],
+    "pesquisar": ["pesquis"],
 
     #. JANELAS ABERTAS
     "trocar": ["trocar", "troque", "troca"],
-    "minimizar": ["minimizar", "minimize", "minimiza"],
-    "maximizar": ["maximizar", "maximize", "maximiza"],
+    "minimizar": ["minimiz"],
+    "maximizar": ["maximiz"],
     "fechar": ["fechar", "feche", "fecha"],
 
     #. ÁUDIO
-    "aumentar": ["aumentar", "aumente", "aumenta"],
-    "diminuir": ["diminuir", "diminui", "diminua"],
-    "silenciar": ["silenciar", "silencie", "silencia"],
+    "aumentar": ["aument"],
+    "diminuir": ["diminu"],
+    "silenciar": ["silenci"],
 
     #. SISTEMA
     "hora": ["hora", "horario", "horas"],
 
     #. MODOS
-    "digitar": ["digitar", "digitacao"],
-    "normal": ["sair", "normal"],
+    "digitar": ["digita"],
+    "apresentar": ["apresenta"],
+    "normal": ["normal", "cursor"],
 
-    "encerrar": ["encerrar", "encerre", "encerra"],
-}
-
-modos = {
-    "modoDigitacao": False
+    "encerrar": ["encerr"],
 }
 
 
@@ -47,16 +44,16 @@ def identificar_comando(texto):
 
     for comando, palavras in comandos.items():
 
-        if any(palavra in texto.split() for palavra in palavras):
+        if any(palavra in texto for palavra in palavras):
             return comando
 
     return None
 
 def identificar_modo(texto):
 
-    for modo, palavras in modos.items():
+    for modo, palavras in MODOS.items():
     
-        if any(palavra in texto.split() for palavra in palavras):
+        if any(palavra in texto for palavra in palavras):
             return modo
 
     return None
@@ -70,17 +67,23 @@ def interpretar(frase):
     frase = normalizar(frase)
     comando = identificar_comando(frase)
 
-    if modos["modoDigitacao"]: exe.digitar(frase)
+    if MODOS["digitacao"]: exe.digitar(frase)
 
     if "modo" in frase or "moda" in frase:
         
         if comando == "digitar": 
             falar("O modo digitação foi iniciado. Selecione onde digitar e comece a falar")
-            modos["modoDigitacao"] = True
+            for modo in MODOS: MODOS[modo] = False
+            MODOS["digitacao"] = True
+
+        if comando == "apresentar": 
+            falar("O modo apresentação foi iniciado. Use os gestos para controlar as páginas da sua apresentação")
+            for modo in MODOS: MODOS[modo] = False
+            MODOS["apresentacao"] = True
 
         if comando == "normal":
             falar("Voltando ao modo normal")
-            for modo in modos: modos[modo] = False
+            for modo in MODOS: MODOS[modo] = False
 
 
     elif comando == "abrir": exe.abrir_aplicativo(frase)

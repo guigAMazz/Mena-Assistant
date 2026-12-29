@@ -214,7 +214,8 @@ class InicialConfigurations:
         layout_principal.addSpacing(54)
 
         opcoes = [
-            ("auto_start_comandos", "Iniciar os comandos por voz e gestos automaticamente"),
+            ("auto_start_voz", "Iniciar comandos por voz automaticamente"),
+            ("auto_start_gestos", "Iniciar os gestos automaticamente"),
             ("closeby_voz", "Fechar o programa por voz"),
         ]
 
