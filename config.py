@@ -17,11 +17,27 @@ def carregar_valores():
 
 VALUES = carregar_valores()
 
+PREFERENCES_DEFAULT = {
+    "primeira_vez": True,
+    "voz": "paul.onnx",
+    "auto_start_voz": False,
+    "auto_start_gestos": False,
+    "closeby_voz": True
+}
+
 def carregar_preferencias():
     inicializar_preferencias()
 
     with open(PREFERENCES_PATH, "r", encoding="utf-8") as arquivo:
-        return json.load(arquivo)
+        preferencias = json.load(arquivo)
+
+    for chave, valor in PREFERENCES_DEFAULT.items():
+        preferencias.setdefault(chave, valor)
+
+    with open(PREFERENCES_PATH, "w", encoding="utf-8") as arquivo:
+        json.dump(preferencias, arquivo, indent=4, ensure_ascii=False)
+
+    return preferencias
 
 PREFERENCES = carregar_preferencias()
 

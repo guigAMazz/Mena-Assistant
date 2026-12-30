@@ -192,8 +192,8 @@ class Thread(QThread):
                             2
                         )
 
-                    # Envia o quadro para a interface sem bloquear a thread da câmera.
-                    self.quadro_camera.emit(imagem_rgb.copy())
+                # Envia o quadro para a interface sem bloquear a thread da câmera.
+                self.quadro_camera.emit(imagem_rgb.copy())
 
         except Exception as erro:
 
