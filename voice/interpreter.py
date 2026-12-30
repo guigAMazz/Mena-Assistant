@@ -6,20 +6,20 @@ import voice.executer as exe
 comandos = { ## palavras que direcionam ao mesmo comando. não colocar acentos ou caracteres especiais
     #. APPS
     "abrir": ["abrir", "abre", "abra"],
+    "fechar": ["fechar", "feche", "fecha"],
     "pesquisar": ["pesquis"],
 
     #. JANELAS ABERTAS
     "trocar": ["trocar", "troque", "troca"],
     "minimizar": ["minimiz"],
     "maximizar": ["maximiz"],
-    "fechar": ["fechar", "feche", "fecha"],
 
-    #. ÁUDIO
+    #. SISTEMA
     "aumentar": ["aument"],
     "diminuir": ["diminu"],
     "silenciar": ["silenci"],
 
-    #. SISTEMA
+    #. INFORMAÇÕES
     "hora": ["hora", "horario", "horas"],
 
     #. MODOS

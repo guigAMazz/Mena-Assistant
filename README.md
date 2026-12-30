@@ -58,7 +58,7 @@ Essas são as principais bibliotecas usadas. Entre as demais estão: _sounddevic
 Para ter seu Mena Assistant rodando perfeitamente sem ter problemas com travamento ou uso excessivo da CPU, é preciso ter esses pré-requisitos em seu computador:
 
 - 8GB de memória RAM ou mais
-- Windows 10 ou 11
+- Windows 10 ou 11 (não é suportado por Linux, Macbook ou outro OS)
 - Processador Intel Core i3 ou AMD Ryzen 3 ou superior
 - Pelo menos 2GB de armazenamento disponível
 - Webcam funcional (você ainda consegue usar os comandos por voz sem webcam mas fica sem os gestos)
@@ -68,15 +68,25 @@ Para ter seu Mena Assistant rodando perfeitamente sem ter problemas com travamen
 
 
 
-## Instalação
-(em breve)
+## Instalação e utilização
+
+#### Como instalar?
+Para instalar e usar o Mena, siga os passos abaixo:
+
+1. Acesse o site do projeto no link https://mena-assistant.guigamazz.workers.dev/ para instalar a versão mais recente ou acesse os Releases desse repositório para ter a lista dos instaladores de versões anteriores
+2. Baixe o arquivo `Mena-x.x.x-Setup.exe`
+3. Abra o instalador e siga as instruções e passos para a instalação. Salve a pasta principal em um local que você irá lembrar depois
+4. Abra o aplicativo Mena Assistant na pasta principal, salva no diretório escolhido anteriormente
+5. Siga os passos de configurações iniciais antes de usar o assistente
+6. Feche e reabra o aplicativo com as configurações já salvas para começar a trabalhar com o Mena
+7. Pronto! O Mena já está funcionando no seu computador
+
+#### Como utilizar?
+Você pode ver todos os comandos disponíveis e como utilizar cada um no link https://mena-assistant.guigamazz.workers.dev/usage. Mais dicas e tutoriais serão lançados em breve.
 
 
 ## Informações adicionais
-**Versão:** 1.0.1
+**Versão:** 1.0.1 
 **Data:** 29/12/2026
 
-**Tamanho aproximado do instalador:** 500MB
-**Tamanho aproximado do executável:** 15MB
-**Tamanho aproximado da pasta principal:** 1GB
 **Desenvolvedor:** Guilherme Mazzeo

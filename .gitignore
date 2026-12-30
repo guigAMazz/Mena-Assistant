@@ -13,4 +13,5 @@ tests/
 *.spec
 
 #. outros
+website/
 changes.txt
